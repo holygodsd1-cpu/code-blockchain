@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-92030dd46761482240ba150c88d5288c99479c77",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/EventManager.sol": "project/contracts/EventManager.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/EventManager.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.28;\r\n\r\ncontract EventManager {\r\n    struct EventInfo {\r\n        string name;\r\n        uint256 totalTickets;\r\n        bool active;\r\n    }\r\n\r\n    uint256 public eventCount;\r\n\r\n    mapping(uint256 => EventInfo) public events;\r\n    mapping(address => bool) public admins;\r\n\r\n    event EventCreated(uint256 indexed eventId, string name);\r\n    event AdminAdded(address admin);\r\n\r\n    modifier onlyAdmin() {\r\n        require(admins[msg.sender], \"Not admin\");\r\n        _;\r\n    }\r\n\r\n    constructor() {\r\n        admins[msg.sender] = true; // deployer là admin\r\n    }\r\n\r\n    function addAdmin(address user) external onlyAdmin {\r\n        admins[user] = true;\r\n        emit AdminAdded(user);\r\n    }\r\n\r\n    function createEvent(\r\n        string memory name,\r\n        uint256 totalTickets\r\n    ) external onlyAdmin {\r\n        events[eventCount] = EventInfo(name, totalTickets, true);\r\n        emit EventCreated(eventCount, name);\r\n        eventCount++;\r\n    }\r\n}\r\n"
+      }
+    }
+  }
+}
